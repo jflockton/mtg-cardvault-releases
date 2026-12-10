@@ -6,6 +6,52 @@ The format loosely follows [Keep a Changelog](https://keepachangelog.com/); this
 
 ## [Unreleased]
 
+## [1.8.0] — 2026-12-10
+
+### Added
+- **The app refuses an inventory made by a newer version.** An older copy of the app on another computer now says so and stops, rather than opening the file and writing to it.
+- **A warning when the inventory is open on another computer.** With the inventory in a synced folder, starting the app while another machine has it open asks before carrying on.
+- **A log file.** The app keeps a record of what it did and what went wrong; Settings → Licence & about has a button that shows it, for sending with a bug report.
+- **A page when something breaks.** A fault that used to leave a blank window now shows what happened and a way to carry on.
+- **Dialogs work from the keyboard.** Every dialog takes the cursor when it opens, keeps Tab inside it, closes on Escape and puts the cursor back where it was.
+
+### Changed
+- **A replaced inventory file is noticed.** If the sync service swaps the file underneath the running app, the app re-opens the new one, and keeps any changes that had not reached it as a separate copy.
+- **Merging a conflicted copy says what it left out.** Only stock is merged; a copy whose decks, wish lists or buy list differ is kept and named, not deleted.
+- **A backup that fails says so**, at start-up, and a backup archive is read back before the files it replaces are removed.
+- **Undo in the scanner keeps the session list in step.** Undoing a scan, flipping its finish or stepping a row no longer leaves the list and the stock disagreeing.
+- **Long scanning sessions stay light.** The session list shows the latest 60 rows until asked for all, and the camera stops taking frames it would throw away.
+- **The Collection page keeps its filters** when you leave it and come back.
+- **Only one copy of the app runs at a time**; starting it again brings the open window forward.
+
+### Fixed
+- The Cardmarket panel could stay blank after the window was closed and re-opened on a Mac.
+- Opening one deck after another could carry what was typed or opened in the first into the second.
+
+### Security
+- The window runs sandboxed, links open only as https in your browser, and the app answers only its own page.
+- The saved AI key and licence files are readable only by your own account.
+- One test licence key is withdrawn.
+
+## [1.7.0] — 2026-12-10
+
+### Added
+- **Every section is one click from every page.** Under the header of each inside page is a strip of the eleven sections and a card search. Ctrl/⌘+K puts the cursor in the search, which opens Inventory on what you typed. Back and Main menu are still there.
+- **Find a deck.** A name filter on the Decks toolbar, and the order dropdown now applies to tiles as well as the list.
+- **Kinds and an order in the Set Collector.** Chips for Main sets, Commander, Tokens, Promos and Other, and a dropdown that orders the sets you have started by most complete, fewest missing, most owned, newest or name.
+
+### Changed
+- **The deck page is one sticky title row and four folding sections.** Changes, Deck check, Collection and How it plays fold shut and remember how you left them; each says what is inside while shut. The side panel is gone, the sideboard sits with the cards, and the less-used actions are in a More menu.
+- **Settings is six tabs.** Appearance, Scanning, Deck guides, Cards & prices, Storage & backups, and Licence & about, in place of one long page. A refresh or download keeps running while another tab is open.
+- **Inventory's filters fold away.** Search, set, scope and sort stay in the top row; the rest sit behind a Filters button that shows how many are on, with a line naming them while it is shut.
+- **Inventory's colour filter says what it shows.** The three modes are All together (AND), Any of them (OR) and Nothing else, with a sentence beside them for the colours picked.
+- **The Buy List toolbar is three buttons.** Copy, save, Clear in stock and All arrived are in a More menu, the explanation is folded, an empty To order box is one line, and a row's ordered pill and Arrived sit on one line.
+- **The Set Collector lists each set once.** All sets, which repeated the started ones, is now Not started and is shut until opened or searched.
+- **Deck tiles say only what is unusual.** A complete deck carries no stock badge, the format flag shows only when you have decks of more than one format, and colours are shown once. The coloured balls after a deck's name, and their toggle, are removed.
+- **Wish list toolbars are shorter.** Rename, copy, save, print and delete are in a More menu, and the two imports are one Import button, as on the Decks page.
+- **Text is easier to read in every theme.** In-stock buy lines no longer fade the whole row, Classic's blue buttons carry dark lettering, the light modes' green and amber are darker, and badges on card art stay bright in light mode.
+- **The goal table's verdicts are coloured, and so is the job's name.** Short is the theme's red, too many its yellow, and on goal stays the plain text colour.
+
 ## [1.6.0] — 2026-12-10
 
 ### Added
