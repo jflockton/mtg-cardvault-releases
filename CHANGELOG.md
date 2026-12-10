@@ -4,6 +4,37 @@ All notable changes to MTG CardVault. Versions are the tagged releases on GitHub
 
 The format loosely follows [Keep a Changelog](https://keepachangelog.com/); this project uses simple `MAJOR.MINOR.PATCH` tags.
 
+## [Unreleased]
+
+## [1.6.0] — 2026-12-10
+
+### Added
+- **What the deck has against the goal.** Near the bottom of a Commander deck's page, a table of every job the knowledge base gives a count for — lands, ramp, draw, targeted and mass removal, protection, finishers and the rest — with what the deck holds, the goal for its commander and bracket, and how far off it is. A row opens to the cards counted and the claim the goal rests on. The goals and the card reading are the deck builder's own.
+- **The league.** A League button on the Decks toolbar opens a table per bracket. A deck plays a hundred games on its own, the turn each was won on is kept, and it meets every other deck in its bracket game for game: the earlier win takes the match, 3 points a win and 1 a draw. Race one deck or all of them, see how many games were won by turns 4, 6 and 8, and see the **Perfect draw**, the earliest win the simulator can play with the deck stacked in the right order. It is a solo race: no blockers and no removal, so it compares speed and nothing else.
+- **Undo on a deck's version history.** Each row now has Undo, which reverses that sitting's card changes on the deck as it stands, keeps later changes, and puts any swaps it applied back on the Card Swap list. Going back to a whole earlier deck stays on the baseline and pinned rows.
+- **Where your copies are.** Clicking a wish list card opens a Your copies panel: every printing owned, which built decks hold them, and what is loose. Copies sleeved in the deck a list feeds now read "in deck" rather than "in stock".
+- **Arena decks.** Arena-only cards are shown in a deck instead of sitting as unresolved names, and the deck carries an Arena flag. They stay out of the inventory, prices and buy list. Needs a card data refresh.
+- **Cardmarket value for each scan.** Every card in a scan session shows what the copy is worth by Cardmarket's price guide, and the session total adds those same figures.
+- **Set and collector number on a printed wish list**, under each card's name.
+
+### Changed
+- **The bracket follows Wizards' published chart.** More than three game changers, mass land denial, chained extra turns or an early two-card combo is a 4. One to three game changers, any slower two-card combo, a lock, or an early line of the commander and two more cards is a 3. Everything else is a 2, and never a 1, because a card list cannot show that a deck was built not to win. Commander Spellbook's own reading is named beside it when the two differ, and the deck builder reads its decks the same way. Needs a card data refresh.
+- **The deck builder races what it builds.** It now picks how the deck will win before filling the rest, finds combos that use the commander, and tries swaps at the end, keeping those that win sooner in the simulator. A build takes a few seconds longer.
+- **The simulator plays far more of the game.** Coloured mana, mulligans, Treasure and other tokens, tutors, graveyard casting, Sagas, planeswalkers, Equipment and combo lines are played from each card's text, and a card it cannot read in full is left out rather than guessed at. A referee replays the games against the rules to catch illegal plays.
+- **The scanner gets more cards right, foils above all.** It checks a card's title before adding it from the corner text, combines what the last few frames read, reads the star on a foil, and uses the set being scanned when the set code is unclear. One misread frame no longer adds a second card.
+- **A pasted order fixes the printing.** Each buy list line is moved to the printing that was actually ordered, foil included, so it arrives in stock as the right card.
+- **A deck's missing cards go to the wish list as pinned.** Add missing cards to wish list counted the shortfall by name, so a line you own in a different art from the one it pins was never sent, and a wish list pins an art. The shortfall is now copies of the pinned printing the deck actually holds: a line goes on when you own none, when every copy is sleeved into another built deck, and when what you own is a different printing — the three states the deck page draws in anything but plain white. A wish list's **in stock ×N** now counts only copies a deck could take — the exact printing, less what other built decks hold — so a card the deck page just sent to the list no longer shows as in stock beside it, and the buy list's "covered" reads the same way.
+- **Tokens have their own section** when a deck is grouped by type, and clicking either card in a Card Swap row opens its card view.
+
+### Removed
+- **Add missing cards to buy list** on the deck page. A deck's cards are bought from its wish list, with the printings it pins, so the straight-to-buy-list button only offered a second way to the same place.
+
+### Fixed
+- **A damaged inventory is caught at the door.** On 2026-11-18 a page of `inventory.db` ended up shared by the inventory and the buy list, and the app's answer was an unhandled rejection out of the ledger check, a half-started launch, and a start backup that faithfully copied the damage — which rolled the last sound backup into an archive. Now the file is put through SQLite's integrity check before anything reads it — and a file so damaged it will not even open gets the same door, the open tried again once a backup is in place. A failing file takes no start backup; a dialog says what SQLite found and offers the newest backup that passes the same check (archives searched too), restores it on a click with the damaged file kept beside the live one as `inventory.db.corrupt-<time>`, and checks the result before trusting it. The ledger check can no longer take the launch down either: a failure there is a dialog pointing at Settings → Inventory storage.
+- **Cardmarket's price guide loads.** The import failed silently on the full catalogue, so its prices never appeared. If the guide is missing, the app now says so and asks for a refresh.
+- **Cardmarket links open again.** Scryfall's tracking tags are taken off, which Cardmarket had started to block.
+- **A window that stops responding reloads itself.** After several hours the page could run out of memory and leave buttons that did nothing. The cause is still being looked for.
+
 ## [1.5.0] — 2026-11-12
 
 ### Added
